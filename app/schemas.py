@@ -2,7 +2,7 @@
 
 from decimal import Decimal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
 
 
 class ProductCreate(BaseModel):
@@ -17,6 +17,29 @@ class ProductCreate(BaseModel):
 
 class ProductRead(ProductCreate):
     """Producto tal como lo devuelve la API."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+
+
+class CustomerCreate(BaseModel):
+    """Datos para crear o sustituir un cliente."""
+
+    model_config = ConfigDict(str_strip_whitespace=True)
+
+    name: str = Field(min_length=1, max_length=100)
+    email: EmailStr
+
+    @field_validator("email")
+    @classmethod
+    def normalize_email(cls, value: str) -> str:
+        """Guarda el email en minúsculas para detectar repetidos."""
+        return value.lower()
+
+
+class CustomerRead(CustomerCreate):
+    """Cliente tal como lo devuelve la API."""
 
     model_config = ConfigDict(from_attributes=True)
 

@@ -4,6 +4,7 @@ uvicorn==0.58.0
 
 # Validación y configuración (Pydantic)
 pydantic-settings==2.16.4
+email-validator==2.4.0   # lo necesita EmailStr para comprobar los emails
 
 # Acceso a datos: SQLite para empezar, Postgres cuando toque desplegar
 sqlalchemy==2.1.10
