@@ -3,4 +3,5 @@
 # Pruebas
 pytest==9.2.0
 pytest-cov==7.1.0
-httpx==0.29.0        # lo necesita TestClient de FastAPI para llamar a la API en los tests
+httpx==0.29.0        # lo usa scripts/load_demo.py para llamar a la API
+httpx2==2.18.2       # lo usa TestClient de FastAPI en los tests
