@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secretos y datos locales: nunca a Git
+.env
+*.db
+*.sqlite
+*.sqlite3
+
+# Material personal de estudio
+/guia-ai-engineer.pdf
+CLAUDE.md

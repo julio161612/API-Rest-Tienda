@@ -1,0 +1,6 @@
+-r requirements.txt
+
+# Pruebas
+pytest==9.2.0
+pytest-cov==7.1.0
+httpx==0.29.0        # lo necesita TestClient de FastAPI para llamar a la API en los tests
