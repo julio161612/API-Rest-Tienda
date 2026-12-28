@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.database import Base, engine
-from app.routers import customers, products
+from app.routers import customers, orders, products
 
 
 @asynccontextmanager
@@ -18,3 +18,4 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="API de la tienda", lifespan=lifespan)
 app.include_router(products.router)
 app.include_router(customers.router)
+app.include_router(orders.router)
