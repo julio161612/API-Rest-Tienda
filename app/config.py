@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     database_url: str = "sqlite:///./tienda.db"
+    api_key: str = ""  # vacía = la API rechaza todas las peticiones protegidas
 
 
 @lru_cache

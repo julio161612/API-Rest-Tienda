@@ -2,10 +2,11 @@
 
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 
 from app.database import Base, engine
 from app.routers import customers, orders, products
+from app.security import require_api_key
 
 
 @asynccontextmanager
@@ -16,6 +17,5 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="API de la tienda", lifespan=lifespan)
-app.include_router(products.router)
-app.include_router(customers.router)
-app.include_router(orders.router)
+for module in (products, customers, orders):
+    app.include_router(module.router, dependencies=[Depends(require_api_key)])

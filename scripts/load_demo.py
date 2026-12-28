@@ -1,9 +1,11 @@
 """Carga los datos de ejemplo de "Café Origen" a través de la API.
 
-Necesita la API en marcha:  python scripts/load_demo.py
+Necesita la API en marcha y API_KEY en .env:  python -m scripts.load_demo
 """
 
 import httpx
+
+from app.config import get_settings
 
 CUSTOMERS = {
     "laura": ("Laura Gómez", "laura.gomez@example.com"),
@@ -59,7 +61,8 @@ def load_demo(client: httpx.Client) -> bool:
 
 
 if __name__ == "__main__":
-    with httpx.Client(base_url="http://127.0.0.1:8000") as api:
+    headers = {"X-API-Key": get_settings().api_key}
+    with httpx.Client(base_url="http://127.0.0.1:8000", headers=headers) as api:
         if load_demo(api):
             print("Datos de Café Origen cargados.")
         else:
